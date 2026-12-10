@@ -55,7 +55,7 @@ jobs:
   cargo-verifications:
     needs:
       - verify-rust-version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -190,7 +190,7 @@ jobs:
       matrix:
         arch: [
           # build on native runners instead of using emulation
-          {platform: linux/amd64, runner: ubuntu-latest},
+          {platform: linux/amd64, runner: ubuntu-24.04},
           {platform: linux/arm64, runner: ubuntu-24.04-arm}
         ]
     runs-on: ${{ matrix.arch.runner }}
