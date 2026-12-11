@@ -1,2 +1,2 @@
 [files]
-extend-exclude = ["db_preview"]
+extend-exclude = ["db_preview", "patches"]
