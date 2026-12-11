@@ -1,12 +1,12 @@
 use actix_service::{Service, ServiceFactory};
-#[expect(deprecated, reason = "preserve the public ready future type")]
+#[allow(deprecated)] // patched for CI -Dwarnings (expect unfulfilled on rustc 1.85)
 use actix_utils::future::{ready, Ready};
 
 use crate::{Error, Request};
 
 pub struct ExpectHandler;
 
-#[expect(deprecated, reason = "preserve the public ready future type")]
+#[allow(deprecated)] // patched for CI -Dwarnings (expect unfulfilled on rustc 1.85)
 impl ServiceFactory<Request> for ExpectHandler {
     type Response = Request;
     type Error = Error;
@@ -20,7 +20,7 @@ impl ServiceFactory<Request> for ExpectHandler {
     }
 }
 
-#[expect(deprecated, reason = "preserve the public ready future type")]
+#[allow(deprecated)] // patched for CI -Dwarnings (expect unfulfilled on rustc 1.85)
 impl Service<Request> for ExpectHandler {
     type Response = Request;
     type Error = Error;
