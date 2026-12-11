@@ -119,3 +119,9 @@ rust-eigenda-v2-common = { version = "0.1.3" }
 rust-eigenda-signers = { version = "0.1.6" }
 sha2 = { version = "0.10", default-features = false }
 ethereum-types = "0.14.1"
+
+# CVE-2026-149496: actix-http >=3.22.1 on crates.io declares MSRV 1.89 while this
+# workspace stays on 1.85. Path patch is upstream 3.22.2 sources with MSRV metadata
+# aligned to workspace; runtime code unchanged from crates.io release.
+[patch.crates-io]
+actix-http = { path = "patches/actix-http" }
