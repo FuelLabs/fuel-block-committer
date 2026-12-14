@@ -149,7 +149,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly-4974a0891bf01511993f49138ebf81f4be207cdf
+          version: v1.10.1
       - name: Download release binary
         uses: actions/download-artifact@v4
         with:
