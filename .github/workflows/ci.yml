@@ -71,7 +71,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly
+          version: v1.10.1
       - name: Build cache
         uses: WarpBuilds/cache@v1
         with:
