@@ -10,6 +10,8 @@ RUN cargo chef prepare --recipe-path recipe.json --bin fuel-block-committer
 
 FROM chef AS builder
 COPY --from=planner /build/recipe.json recipe.json
+# Path-patched crates (see [patch.crates-io]) must exist before cook
+COPY patches patches
 # Build our project dependencies, not our application!
 RUN cargo chef cook --release --recipe-path recipe.json --bin fuel-block-committer
 # Up to this point, if our dependency tree stays the same,
