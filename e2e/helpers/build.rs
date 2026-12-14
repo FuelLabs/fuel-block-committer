@@ -142,9 +142,7 @@ mod bridge {
         let target_path = dir.join(file_path.strip_prefix(remove_prefix)?);
 
         if let Some(parent) = target_path.parent() {
-            if !parent.exists() {
-                tokio::fs::create_dir_all(parent).await?;
-            }
+            tokio::fs::create_dir_all(parent).await?;
         }
 
         tokio::task::block_in_place(|| -> anyhow::Result<()> {
@@ -247,6 +245,8 @@ mod foundry {
 
         let output = tokio::process::Command::new("git")
             .args(["clone", "--quiet", "--depth", "1", "--branch", tag])
+            // Submodules (e.g. solidity-stringutils) are pinned by the parent commit.
+            .args(["--recurse-submodules", "--shallow-submodules"])
             .arg(format!("https://github.com/{git}.git"))
             .arg(&target)
             .stdin(std::process::Stdio::null())
@@ -270,7 +270,6 @@ mod foundry {
             bail!("{git}@{tag} resolved to {head}, expected {commit}");
         }
 
-        tokio::fs::remove_dir_all(target.join(".git")).await?;
         Ok(())
     }
 
