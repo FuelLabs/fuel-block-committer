@@ -126,10 +126,10 @@ fn detect_missing_ranges(
     );
 
     // Check for a missing range after the last available height
-    if let Some(last_h) = last_height {
-        if last_h < *height_range.end() {
-            missing_ranges.push((last_h + 1)..=*height_range.end());
-        }
+    if let Some(last_h) = last_height
+        && last_h < *height_range.end()
+    {
+        missing_ranges.push((last_h + 1)..=*height_range.end());
     }
 
     missing_ranges

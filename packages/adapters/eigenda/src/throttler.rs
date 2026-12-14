@@ -48,10 +48,10 @@ impl Throttler {
             .await?;
 
         // Wait for throughput capacity (only if data_len > 0)
-        if data_len > 0 {
-            if let Ok(data_len_nz) = NonZeroU32::try_from(data_len as u32) {
-                self.throughput_limiter.until_n_ready(data_len_nz).await?;
-            }
+        if data_len > 0
+            && let Ok(data_len_nz) = NonZeroU32::try_from(data_len as u32)
+        {
+            self.throughput_limiter.until_n_ready(data_len_nz).await?;
         }
 
         let elapsed = start.elapsed();
