@@ -14,7 +14,7 @@ concurrency:
 
 env:
   DASEL_VERSION: https://github.com/TomWright/dasel/releases/download/v1.24.3/dasel_linux_amd64
-  RUST_VERSION: 1.85
+  RUST_VERSION: 1.89
   RUSTFLAGS: "-D warnings"
   FUEL_CORE_VERSION: 0.41.7
   IMAGE_NAME: ${{ github.repository }}
@@ -71,7 +71,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly
+          version: v1.10.1
       - name: Build cache
         uses: WarpBuilds/cache@v1
         with:
@@ -149,7 +149,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly-4974a0891bf01511993f49138ebf81f4be207cdf
+          version: v1.10.1
       - name: Download release binary
         uses: actions/download-artifact@v4
         with:

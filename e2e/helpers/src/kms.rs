@@ -22,7 +22,9 @@ impl testcontainers::Image for KmsImage {
     }
 
     fn tag(&self) -> &str {
-        "latest"
+        // Pinned: `latest` is now a LocalStack build that needs a license and
+        // exits at start-up without one. 4.14.0 is the last 4.x release.
+        "4.14.0"
     }
 
     fn ready_conditions(&self) -> Vec<testcontainers::core::WaitFor> {

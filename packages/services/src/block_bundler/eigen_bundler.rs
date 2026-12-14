@@ -141,7 +141,7 @@ where
 
             result
         } {
-            if let Ok(fragments) = {
+            let fragments_result = {
                 let fragments_start = std::time::Instant::now();
                 let result = Self::create_fragments(self.fragment_size, &bundle.data);
 
@@ -157,16 +157,17 @@ where
                 }
 
                 result
-            } {
-                if fragments.len() <= self.max_fragments.get() {
-                    tracing::info!(
-                        "EigenBundler: trim_blocks_to_fit completed after {} iterations, using {} blocks (of original {})",
-                        iterations,
-                        current_blocks.len(),
-                        original_count
-                    );
-                    return Ok((current_blocks, Some(bundle), Some(fragments)));
-                }
+            };
+            if let Ok(fragments) = fragments_result
+                && fragments.len() <= self.max_fragments.get()
+            {
+                tracing::info!(
+                    "EigenBundler: trim_blocks_to_fit completed after {} iterations, using {} blocks (of original {})",
+                    iterations,
+                    current_blocks.len(),
+                    original_count
+                );
+                return Ok((current_blocks, Some(bundle), Some(fragments)));
             }
 
             if current_blocks.len() == 1 {
