@@ -333,7 +333,10 @@ mod foundry {
             },
         ];
 
-        for Dep { git, tag, commit, .. } in &deps {
+        for Dep {
+            git, tag, commit, ..
+        } in &deps
+        {
             clone_pinned(dir, git, tag, commit).await?;
         }
 
