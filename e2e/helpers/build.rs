@@ -233,7 +233,45 @@ mod foundry {
     struct Dep {
         git: String,
         tag: String,
+        /// Expected commit of `tag`. A moved tag fails the build.
+        commit: String,
         remap: Option<(String, String)>,
+    }
+
+    /// Clones `git` at `tag` into `lib/<repo>` and checks that the commit matches
+    /// the pinned SHA. `forge install` is not used: it fails on dependencies with
+    /// submodules when the project is not a git repository.
+    async fn clone_pinned(dir: &Path, git: &str, tag: &str, commit: &str) -> anyhow::Result<()> {
+        let name = git.rsplit('/').next().unwrap_or(git);
+        let target = dir.join("lib").join(name);
+
+        let output = tokio::process::Command::new("git")
+            .args(["clone", "--quiet", "--depth", "1", "--branch", tag])
+            .arg(format!("https://github.com/{git}.git"))
+            .arg(&target)
+            .stdin(std::process::Stdio::null())
+            .kill_on_drop(true)
+            .output()
+            .await
+            .map_err(|e| anyhow::anyhow!("could not start `git`, err: {e}"))?;
+        if !output.status.success() {
+            let err = String::from_utf8_lossy(&output.stderr);
+            bail!("Failed to install dependency {git}@{tag}: {err}");
+        }
+
+        let output = tokio::process::Command::new("git")
+            .args(["rev-parse", "HEAD"])
+            .current_dir(&target)
+            .stdin(std::process::Stdio::null())
+            .output()
+            .await?;
+        let head = String::from_utf8_lossy(&output.stdout).trim().to_string();
+        if head != commit {
+            bail!("{git}@{tag} resolved to {head}, expected {commit}");
+        }
+
+        tokio::fs::remove_dir_all(target.join(".git")).await?;
+        Ok(())
     }
 
     pub async fn init(dir: &Path) -> anyhow::Result<()> {
@@ -272,11 +310,13 @@ mod foundry {
             Dep {
                 git: "OpenZeppelin/openzeppelin-foundry-upgrades".to_string(),
                 tag: "v0.3.1".to_string(),
+                commit: "4cd15fc50b141c77d8cc9ff8efb44d00e841a299".to_string(),
                 remap: None,
             },
             Dep {
                 git: "OpenZeppelin/openzeppelin-contracts".to_string(),
                 tag: "v5.0.2".to_string(),
+                commit: "dbb6104ce834628e473d2173bbc9d47f81a9eec3".to_string(),
                 remap: Some((
                     "openzeppelin/contracts".to_string(),
                     "openzeppelin-contracts/contracts".to_string(),
@@ -285,6 +325,7 @@ mod foundry {
             Dep {
                 git: "OpenZeppelin/openzeppelin-contracts-upgradeable".to_string(),
                 tag: "v4.8.3".to_string(),
+                commit: "58fa0f81c4036f1a3b616fdffad2fd27e5d5ce21".to_string(),
                 remap: Some((
                     "openzeppelin/contracts-upgradeable".to_string(),
                     "openzeppelin-contracts-upgradeable/contracts".to_string(),
@@ -292,22 +333,8 @@ mod foundry {
             },
         ];
 
-        for Dep { git, tag, .. } in &deps {
-            let output = tokio::process::Command::new("forge")
-                .arg("install")
-                // .arg("--no-commit")
-                .arg("--no-git")
-                .arg(format!("{git}@{tag}"))
-                .current_dir(dir)
-                .stdin(std::process::Stdio::null())
-                .kill_on_drop(true)
-                .output()
-                .await?;
-
-            if !output.status.success() {
-                let err = String::from_utf8_lossy(&output.stderr);
-                bail!("Failed to install dependencies: {err}")
-            }
+        for Dep { git, tag, commit, .. } in &deps {
+            clone_pinned(dir, git, tag, commit).await?;
         }
 
         let mut file = OpenOptions::new()
