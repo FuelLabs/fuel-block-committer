@@ -8,6 +8,7 @@ use std::time::Duration;
 use tracing::info;
 
 #[tokio::test]
+#[ignore = "EIGEN_KEY has no EigenDA payment on Sepolia (no bandwidth reservation or on-demand balance)"]
 async fn test_eigen_state() -> Result<()> {
     // Start required services
     let logs = true;
