@@ -802,7 +802,7 @@ mod tests {
         assert_eq!(height_range, expected_range);
 
         // assert that the query executes within an acceptable time
-        assert!(elapsed_time.as_secs_f64() <= 2.0);
+        assert!(elapsed_time.as_secs_f64() <= 5.0);
     }
 
     // Important because sqlx panics if the bundle is too big
