@@ -343,7 +343,7 @@ The Fuel Block Committer is configured primarily through environment variables.
 
   - **Description:** URL endpoint for the EigenDA disperser RPC service.
   - **Format:** Valid URL
-  - **Example:** `https://disperser-holesky.eigenda.xyz`
+  - **Example:** `https://disperser-testnet-sepolia.eigenda.xyz`
 
 - **`COMMITTER__DA_LAYER__FRAGMENT_SIZE`**
 
@@ -374,7 +374,7 @@ The Fuel Block Committer is configured primarily through environment variables.
 
   - **Description:** URL endpoint for the Ethereum RPC service used by EigenDA.
   - **Format:** Valid URL
-  - **Example:** `https://ethereum-holesky-rpc.publicnode.com`
+  - **Example:** `https://ethereum-sepolia-rpc.publicnode.com`
 
 - **`COMMITTER__DA_LAYER__CERT_VERIFIER_ADDRESS`**
 
