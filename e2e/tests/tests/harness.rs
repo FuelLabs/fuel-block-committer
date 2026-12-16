@@ -64,14 +64,18 @@ async fn submitted_state_and_was_finalized() -> Result<()> {
         tokio::time::sleep(tokio::time::Duration::from_secs(1)).await;
     }
 
-    tokio::time::sleep(tokio::time::Duration::from_secs(30)).await;
-
-    let bundle_cost = stack
-        .committer
-        .fetch_costs(0, 10)
-        .await?
-        .pop()
-        .expect("expected some costs to exist for the committer");
+    // Costs are recorded once the L1 txs finalize, so poll instead of a fixed wait.
+    let deadline = tokio::time::Instant::now() + tokio::time::Duration::from_secs(120);
+    let bundle_cost = loop {
+        if let Some(cost) = stack.committer.fetch_costs(0, 10).await?.pop() {
+            break cost;
+        }
+        assert!(
+            tokio::time::Instant::now() < deadline,
+            "expected some costs to exist for the committer"
+        );
+        tokio::time::sleep(tokio::time::Duration::from_secs(1)).await;
+    };
     assert!(bundle_cost.cost > 0);
 
     Ok(())

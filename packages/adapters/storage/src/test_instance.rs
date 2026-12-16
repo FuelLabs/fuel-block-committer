@@ -175,10 +175,18 @@ impl services::state_pruner::port::Storage for DbWithProcess {
                 &self,
                 date: DateTime<Utc>,
             ) -> services::Result<services::state_pruner::port::PrunedBlocksRange>;
-            async fn table_sizes(
-                &self,
-            ) -> services::Result<services::state_pruner::port::TableSizes>;
         }
+    }
+
+    // `table_sizes` reads `pg_class.reltuples`, which stays at 0 until autovacuum or ANALYZE
+    // runs. Tests assert exact counts, so refresh the statistics first.
+    async fn table_sizes(&self) -> services::Result<services::state_pruner::port::TableSizes> {
+        self.db
+            .pool()
+            .execute(sqlx::query("ANALYZE"))
+            .await
+            .map_err(|e| services::Error::Storage(e.to_string()))?;
+        services::state_pruner::port::Storage::table_sizes(&self.db).await
     }
 }
 

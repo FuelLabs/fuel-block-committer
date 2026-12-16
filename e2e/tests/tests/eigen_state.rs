@@ -8,6 +8,7 @@ use std::time::Duration;
 use tracing::info;
 
 #[tokio::test]
+#[ignore = "requires a funded EigenDA Sepolia account"]
 async fn test_eigen_state() -> Result<()> {
     // Start required services
     let logs = true;

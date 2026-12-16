@@ -151,7 +151,7 @@ impl Committer {
             cmd.env("COMMITTER__DA_LAYER__TYPE", "EigenDA")
                 .env(
                     "COMMITTER__DA_LAYER__DISPERSER_RPC_URL",
-                    "https://disperser-holesky.eigenda.xyz",
+                    "https://disperser-testnet-sepolia.eigenda.xyz",
                 )
                 .env("COMMITTER__DA_LAYER__KEY", key)
                 .env(
@@ -168,19 +168,19 @@ impl Committer {
                 )
                 .env(
                     "COMMITTER__DA_LAYER__ETH_RPC_URL",
-                    "https://ethereum-holesky-rpc.publicnode.com",
+                    "https://ethereum-sepolia-rpc.publicnode.com",
                 )
                 .env(
                     "COMMITTER__DA_LAYER__CERT_VERIFIER_ADDRESS",
-                    "0xdd735affe77a5ed5b21ed47219f95ed841f8ffbd",
+                    "0x17ec4112c4BbD540E2c1fE0A49D264a280176F0D",
                 )
                 .env(
                     "COMMITTER__DA_LAYER__REGISTRY_COORDINATOR_ADDRESS",
-                    "0x53012C69A189cfA2D9d29eb6F19B32e0A2EA3490",
+                    "0xAF21d3811B5d23D5466AC83BA7a9c34c261A8D81",
                 )
                 .env(
                     "COMMITTER__DA_LAYER__OPERATOR_STATE_RETRIEVER_ADDRESS",
-                    "0xB4baAfee917fb4449f5ec64804217bccE9f46C67",
+                    "0x22478d082E9edaDc2baE8443E4aC9473F6E047Ff",
                 );
         }
 

@@ -55,7 +55,7 @@ jobs:
   cargo-verifications:
     needs:
       - verify-rust-version
-    runs-on: warp-ubuntu-latest-x64-4x
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -71,9 +71,9 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly
+          version: v1.5.1
       - name: Build cache
-        uses: WarpBuilds/cache@v1
+        uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/bin/
@@ -149,7 +149,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@v1
         with:
-          version: nightly-4974a0891bf01511993f49138ebf81f4be207cdf
+          version: v1.5.1
       - name: Download release binary
         uses: actions/download-artifact@v4
         with:
@@ -190,8 +190,8 @@ jobs:
       matrix:
         arch: [
           # build on native runners instead of using emulation
-          {platform: linux/amd64, runner: warp-ubuntu-latest-x64-4x},
-          {platform: linux/arm64, runner: warp-ubuntu-latest-arm64-4x}
+          {platform: linux/amd64, runner: ubuntu-24.04},
+          {platform: linux/arm64, runner: ubuntu-24.04-arm}
         ]
     runs-on: ${{ matrix.arch.runner }}
     permissions:

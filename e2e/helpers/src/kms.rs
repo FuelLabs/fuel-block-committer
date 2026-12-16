@@ -22,7 +22,7 @@ impl testcontainers::Image for KmsImage {
     }
 
     fn tag(&self) -> &str {
-        "latest"
+        "4.4.0"
     }
 
     fn ready_conditions(&self) -> Vec<testcontainers::core::WaitFor> {
